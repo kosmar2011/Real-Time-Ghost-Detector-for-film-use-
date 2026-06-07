@@ -6,11 +6,11 @@
 #include "imgui_impl_dx11.h"
 #include <d3d11.h>
 #include <tchar.h>
-
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/highgui.hpp>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/core/utils/logger.hpp>
+#include <string>
 #include <iostream>
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -185,7 +185,7 @@ int main(int, char**)
     bool    rgb_or_thermal = true; // true=rgb , starting with rgb
     bool    show_another_window = false;
     ImVec4  clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
-
+    std::string button_name;
     // ── Main loop ─────────────────────────────────────────────────────────────
     bool done = false;
     while (!done)
@@ -257,9 +257,7 @@ int main(int, char**)
                 ImGui::Image(
                     (ImTextureID)(void*)g_cameraTextureSRV,
                     ImVec2((float)g_camW, (float)g_camH));
-                if (ImGui::Button("Button")) {
-                    rgb_or_thermal = !rgb_or_thermal;
-                }
+                
 
             }
             else
@@ -269,7 +267,19 @@ int main(int, char**)
 
             ImGui::End();
         }
-
+        {
+            ImGui::Begin("Controls");
+            if (rgb_or_thermal == true) {
+                button_name = "Switch to Thermal Camera Feed";
+            }
+            else {
+                button_name = "Switch to RGB Camera Feed";
+            }
+            if (ImGui::Button(button_name.data())) {
+                rgb_or_thermal = !rgb_or_thermal;
+            }
+            ImGui::End();
+        }
 
 
         // ── Render ───────────────────────────────────────────────────────────
